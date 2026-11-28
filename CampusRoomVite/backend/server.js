@@ -66,7 +66,6 @@ app.get("/api/bookings", (req, res) => {
   });
 });
 
-
 app.post("/api/bookings", (req, res) => {
   const { user_id, room_id, start_time, end_time, created_at } = req.body;
 

@@ -4,23 +4,15 @@ import { type Booking } from "../types/BookingType";
 
 import { useAuth } from "../contexts/AuthContext";
 
-
-
 /**
  * Booking component
  * @returns
  */
 
 function BookingComponent() {
-  
   //const [newBooking, setNewBooking] = useState<Booking>({user_id:0, room_id:0, start_time:new Date() , end_time:new Date()})
 
-
-  
-  
   const { user, isAuthenticated, loading } = useAuth();
-  
-   
 
   const [formData, setFormData] = useState({
     user_id: 0,
@@ -31,8 +23,7 @@ function BookingComponent() {
   });
   const [showRooms, setShowRooms] = useState<boolean>(false);
 
-
-  const [selectedRoomId, setSelectedRoomId] = useState<number>(0)
+  const [selectedRoomId, setSelectedRoomId] = useState<number>(0);
 
   /**
    * Function  
@@ -55,10 +46,13 @@ function BookingComponent() {
           <td>{room.capacity}</td>
           <td>{room.room_type}</td>
           <td>
-            <input type="checkbox" name="room_id" 
-            onChange={HandleChangeEvent}
-            checked={selectedRoomId === room.room_id}
-            value={room.room_id}/>
+            <input
+              type="checkbox"
+              name="room_id"
+              onChange={HandleChangeEvent}
+              checked={selectedRoomId === room.room_id}
+              value={room.room_id}
+            />
           </td>
         </tr>
       );
@@ -66,77 +60,68 @@ function BookingComponent() {
   }
 
   const HandleSubmitEvent = async (event: FormEvent<HTMLFormElement>) => {
-    
-    if(!user) return;
+    if (!user) return;
 
     event.preventDefault();
 
-    const start_time = new Date(`${formData.date}T${formData.startTime}`)
-    const end_time = new Date(`${formData.date}T${formData.endTime}`)
-
+    const start_time = new Date(`${formData.date}T${formData.startTime}`);
+    const end_time = new Date(`${formData.date}T${formData.endTime}`);
 
     const CreateNewBooking: Booking = {
       user_id: user.user_id,
       room_id: selectedRoomId,
       start_time: start_time.toISOString(),
       end_time: end_time.toISOString(),
-      created_at: new Date().toISOString()
+      created_at: new Date().toISOString(),
     };
     if (!formData.date || !formData.startTime || !formData.endTime) {
-        console.warn("Select Date and times");
-        return;
+      console.warn("Select Date and times");
+      return;
     }
 
     if (!selectedRoomId) {
-      console.warn("You have to select a room")
+      console.warn("You have to select a room");
       return;
     }
-   
-        console.log("CREATED NEW BOOKING: ", CreateNewBooking);
 
-    
+    console.log("CREATED NEW BOOKING: ", CreateNewBooking);
+
     try {
-        const request = await fetch("/api/bookings", {
-          method: "POST",
-          headers: {
-            "Content-type": "application/json"
-          },
-          //credentials: "include",
-          body: JSON.stringify(CreateNewBooking),
-        });
+      const request = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        //credentials: "include",
+        body: JSON.stringify(CreateNewBooking),
+      });
 
+      const response = await request.json();
 
-        const response = await request.json();
+      if (!request.ok) {
+        console.error("Error happened!!", response);
+        return;
+      }
 
-        if (!request.ok) {
-          console.error("Error happened!!", response)
-          return;
-        }
-
-        console.log("Booking saved succesfully", response)
-
-        
-
-    } catch (error)  {
-        console.error("error", error)
+      console.log("Booking saved succesfully", response);
+    } catch (error) {
+      console.error("error", error);
     }
-    
-  
-
   };
 
   const HandleChangeEvent = (event: ChangeEvent<HTMLInputElement>) => {
-    
     const { name, value, checked, type } = event.target;
 
-    if (name === "room_id" )  {
-      const roomIdnum = Number(value)
+    if (name === "room_id") {
+      const roomIdnum = Number(value);
 
       setSelectedRoomId(checked ? roomIdnum : 0);
       return;
-
     }
-    setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? checked :  value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   return (
@@ -145,7 +130,6 @@ function BookingComponent() {
         <form onSubmit={HandleSubmitEvent}>
           <fieldset>
             <legend>Fill the info</legend>
-            
 
             <label htmlFor="date">Select Date</label>
             <input
@@ -192,12 +176,9 @@ function BookingComponent() {
                       </tr>
                     </thead>
                     <tbody>
-
                       <FetchAvailableRooms />
                     </tbody>
                   </table>
-                  
-                  
                 </div>
               ) : (
                 <p>button not pressed</p>
