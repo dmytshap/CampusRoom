@@ -66,6 +66,48 @@ app.get("/api/bookings", (req, res) => {
   });
 });
 
+app.post("/api/bookings", (req, res) => {
+  const { user_id, room_id, start_time, end_time, created_at } = req.body;
+
+  if (!user_id || !room_id || !start_time || !end_time) {
+    return res.status(400).json({ error: "Puuttuvia varaustietoja." });
+  }
+
+  const startMs = Date.parse(start_time);
+  const endMs = Date.parse(end_time);
+
+  if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs <= startMs) {
+    return res.status(400).json({ error: "Virheellinen aikaväli." });
+  }
+
+  const sql = `
+    INSERT INTO bookings (user_id, room_id, start_time, end_time, created_at)
+    VALUES (?, ?, ?, ?, ?)
+  `;
+  const params = [
+    user_id,
+    room_id,
+    start_time,
+    end_time,
+    created_at || new Date().toISOString(),
+  ];
+
+  db.run(sql, params, function (err) {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+
+    res.status(201).json({
+      booking_id: this.lastID,
+      user_id,
+      room_id,
+      start_time,
+      end_time,
+      created_at: params[4],
+    });
+  });
+});
+
 app.post("/api/auth/login", async (req, res) => {
   const { username, password } = req.body;
 
