@@ -34,7 +34,7 @@ jobs:
         run: npx prettier --check .
       
       - name: install dependencies backend 
-        workindg-directory: CampusRoomVite/backend
+        working-directory: CampusRoomVite/backend
         run: npm ci
       - name: Run oxlint backend
         working-directory: CampusRoomVite/backend
