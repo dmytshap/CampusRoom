@@ -26,7 +26,7 @@ function BookingComponent() {
   const [selectedRoomId, setSelectedRoomId] = useState<number>(0);
 
   /**
-   * Function  
+   * Function for fetching available rooms
    * @returns
    */
   function FetchAvailableRooms() {
