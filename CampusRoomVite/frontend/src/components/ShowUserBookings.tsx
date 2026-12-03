@@ -4,18 +4,15 @@ import { useAuth } from '../contexts/AuthContext'
 
 function ShowUserBookings() {
     const [bookings, setBookings] = useState<Booking[]>([]);
+    
     const [error, setError] = useState<string | null>(null);
 
-
     const user = useAuth()
-    if (!user || !user.user) {
-        return;
-    }
-    const userId = user.user.user_id
-
     
+    const userId = user?.user?.user_id
+
     useEffect(() => {
-        if(!userId) return;
+        if(!user || !user.user) return;
 
         fetch(`/api/bookings/${userId}`)
         .then(async (res) => res.json() as Promise<Booking[]>)
