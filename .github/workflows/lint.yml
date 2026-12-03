@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: "26"
           cache: "npm"
-          cache-dependency-path: | 
+          cache-dependency-path: |
             CampusRoomVite/frontend/package-lock.json
             CampusRoomVite/backend/package-lock.json
 
@@ -32,13 +32,13 @@ jobs:
       - name: Run Prettier check frontend
         working-directory: CampusRoomVite/frontend
         run: npx prettier --check .
-      
-      - name: install dependencies backend 
+
+      - name: install dependencies backend
         working-directory: CampusRoomVite/backend
         run: npm ci
       - name: Run oxlint backend
         working-directory: CampusRoomVite/backend
-        run: npx oxlint 
+        run: npx oxlint
       - name: Run prettier check backend
         working-directory: CampusRoomVite/backend
         run: npx prettier --check .

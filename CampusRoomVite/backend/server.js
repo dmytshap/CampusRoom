@@ -77,7 +77,7 @@ app.post("/api/bookings", (req, res) => {
   const endMs = Date.parse(end_time);
 
   if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs <= startMs) {
-    return res.status(400).json({ error: "Virheellinen aikaväli." });
+    return res.status(400).json({ error: "False time period." });
   }
 
   const sql = `
@@ -105,6 +105,29 @@ app.post("/api/bookings", (req, res) => {
       end_time,
       created_at: params[4],
     });
+  });
+});
+
+/**
+ * Get request for fetching bookings by user_id
+ */
+
+app.get("/api/bookings/:user_id", (req, res, id) => {
+  const userId = Number(req.params.user_id);
+
+  if (!userId || !Number.isInteger(userId) || userId <= 0) {
+    return res.status(400).json({ error: "User id is wrong type" });
+  }
+
+  const query = `SELECT * FROM bookings WHERE user_id = ?`;
+
+  db.all(query, [userId], (err, rows) => {
+    if (err) {
+      console.log(err.message);
+      return res.status(500).json({ error: err.message });
+    }
+
+    res.json(rows);
   });
 });
 
