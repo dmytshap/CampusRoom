@@ -43,6 +43,8 @@ function LoginPage() {
         <h1 className="login-title"> Login</h1>
 
         <div className="btn-container">
+          {error && <p className="login-error">{error}</p>}
+          
           <form className="login-form" onSubmit={handleLogin}>
             <label htmlFor="username">Username</label>
             <input

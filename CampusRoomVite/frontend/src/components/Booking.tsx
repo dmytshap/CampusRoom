@@ -12,7 +12,8 @@ import { useAuth } from "../contexts/AuthContext";
 function BookingComponent() {
   //const [newBooking, setNewBooking] = useState<Booking>({user_id:0, room_id:0, start_time:new Date() , end_time:new Date()})
 
-  const { user, isAuthenticated, loading } = useAuth();
+  // const { user, isAuthenticated, loading } = useAuth();
+  const { user } = useAuth();
 
   const [formData, setFormData] = useState({
     user_id: 0,
