@@ -66,7 +66,6 @@ app.get("/api/bookings", (req, res) => {
   });
 });
 
-
 app.post("/api/bookings", (req, res) => {
   const { user_id, room_id, start_time, end_time, created_at } = req.body;
 
@@ -114,26 +113,23 @@ app.post("/api/bookings", (req, res) => {
  */
 
 app.get("/api/bookings/:user_id", (req, res, id) => {
-  const userId = Number(req.params.user_id)
+  const userId = Number(req.params.user_id);
 
-  if (!userId || !Number.isInteger(userId) || userId <= 0 ) {
-    return res.status(400).json({error: "User id is wrong type"})
+  if (!userId || !Number.isInteger(userId) || userId <= 0) {
+    return res.status(400).json({ error: "User id is wrong type" });
   }
 
-  const query = `SELECT * FROM bookings WHERE user_id = ?`
-
+  const query = `SELECT * FROM bookings WHERE user_id = ?`;
 
   db.all(query, [userId], (err, rows) => {
     if (err) {
       console.log(err.message);
-      return res.status(500).json({ error: err.message} )
+      return res.status(500).json({ error: err.message });
     }
 
     res.json(rows);
   });
 });
-
-
 
 app.post("/api/auth/login", async (req, res) => {
   const { username, password } = req.body;

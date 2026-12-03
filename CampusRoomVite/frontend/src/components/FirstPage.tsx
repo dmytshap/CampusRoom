@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 
 import { type Room } from "../types/RoomType.tsx";
 
-import ShowUserBookings from './ShowUserBookings'
+import ShowUserBookings from "./ShowUserBookings";
 
 function MainSection() {
   const [rooms, setRooms] = useState<Room[]>([]);
 
-  const [showbookings, setShowBookings] = useState<boolean>(false)
+  const [showbookings, setShowBookings] = useState<boolean>(false);
 
   useEffect(() => {
     fetch("/api/rooms")
@@ -33,13 +33,9 @@ function MainSection() {
         ))}
       </ul>
 
-
-
       <button onClick={() => setShowBookings(true)}>Show my bookings</button>
 
-      {showbookings && (
-          <ShowUserBookings/>
-      )}
+      {showbookings && <ShowUserBookings />}
     </div>
   );
 }
