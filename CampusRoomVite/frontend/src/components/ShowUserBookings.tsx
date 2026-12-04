@@ -5,7 +5,7 @@ import { useAuth } from "../contexts/AuthContext";
 function ShowUserBookings() {
   const [bookings, setBookings] = useState<Booking[]>([]);
 
-  const [error, setError] = useState<string | null>(null);
+  const [, setError] = useState<string | null>(null);
 
   const user = useAuth();
 

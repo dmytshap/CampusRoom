@@ -2,23 +2,22 @@ import NavBar from "../components/Navbar";
 import MainSection from "../components/FirstPage";
 import "../styles/HomePage.css";
 
+const currentYear = new Date().getFullYear();
+
 function HomePage() {
   return (
-    <>
-      <div className="main">
-        <NavBar />
-        <MainSection />
-        <div className="endOfPage">
-          <footer>
-            <p>
-              This is simple web page for our software engineering course
-              project
-            </p>
-          </footer>
-        </div>
-      </div>
-    </>
+    <div className="campus-homepage">
+      <NavBar />
+
+      <MainSection />
+
+      <footer className="campus-footer">
+        © {currentYear} CampusRoom |
+        Campus Room Reservation System developed for our university software engineering project.
+      </footer>
+    </div>
   );
 }
 
 export default HomePage;
+
