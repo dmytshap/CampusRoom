@@ -1,4 +1,3 @@
-
 import NavBar from "../components/Navbar";
 import BookingComponent from "../components/Booking";
 import "../styles/BookRoomPage.css";
@@ -13,8 +12,8 @@ function BookRoomPage() {
       <BookingComponent />
 
       <footer className="booking-footer">
-        © {currentYear} CampusRoom |
-        Campus Room Reservation System developed for our university software engineering project. 
+        © {currentYear} CampusRoom | Campus Room Reservation System developed
+        for our university software engineering project.
       </footer>
     </div>
   );

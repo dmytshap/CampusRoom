@@ -1,23 +1,19 @@
-
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { type Room } from "../types/RoomType";
 import { type Booking } from "../types/BookingType";
 import { useAuth } from "../contexts/AuthContext";
 
-
 function BookingComponent() {
   const { user } = useAuth();
 
   const [localToday] = useState(() => {
-  const today = new Date();
+    const today = new Date();
 
-  return new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  )
-    .toISOString()
-    .split("T")[0];
-});
+    return new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString()
+      .split("T")[0];
+  });
 
   const [formData, setFormData] = useState({
     date: "",
@@ -35,54 +31,37 @@ function BookingComponent() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const selectedRoom = rooms.find(
-    (room) => room.room_id === selectedRoomId
-  );
+  const selectedRoom = rooms.find((room) => room.room_id === selectedRoomId);
 
   const filteredRooms = rooms.filter((room) => {
     return (
-      room.room_number
-        .toLowerCase()
-        .includes(search.toLowerCase().trim()) &&
+      room.room_number.toLowerCase().includes(search.toLowerCase().trim()) &&
       room.capacity >= minCapacity
     );
   });
 
-  const startDate = new Date(
-    `${formData.date}T${formData.startTime}`
-  );
+  const startDate = new Date(`${formData.date}T${formData.startTime}`);
 
-  const endDate = new Date(
-    `${formData.date}T${formData.endTime}`
-  );
+  const endDate = new Date(`${formData.date}T${formData.endTime}`);
 
-  const durationMinutes =
-    (endDate.getTime() - startDate.getTime()) / 60000;
+  const durationMinutes = (endDate.getTime() - startDate.getTime()) / 60000;
 
   const duration =
     durationMinutes > 0
-      ? `${Math.floor(durationMinutes / 60)}h ${
-          durationMinutes % 60
-        }min`
+      ? `${Math.floor(durationMinutes / 60)}h ${durationMinutes % 60}min`
       : "—";
 
   const formattedDate = formData.date
-    ? new Date(`${formData.date}T00:00`).toLocaleDateString(
-        "en-GB",
-        {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }
-      )
+    ? new Date(`${formData.date}T00:00`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
     : "Not selected";
 
   const currentStep = selectedRoom ? 3 : showRooms ? 2 : 1;
 
-  function updateField(
-    field: "date" | "startTime" | "endTime",
-    value: string
-  ) {
+  function updateField(field: "date" | "startTime" | "endTime", value: string) {
     setFormData((previous) => ({
       ...previous,
       [field]: value,
@@ -95,19 +74,12 @@ function BookingComponent() {
   }
 
   function validateTimeSlot(): boolean {
-    if (
-      !formData.date ||
-      !formData.startTime ||
-      !formData.endTime
-    ) {
+    if (!formData.date || !formData.startTime || !formData.endTime) {
       setError("Please select a date, start time and end time.");
       return false;
     }
 
-    if (
-      Number.isNaN(startDate.getTime()) ||
-      Number.isNaN(endDate.getTime())
-    ) {
+    if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
       setError("Please enter a valid date and time.");
       return false;
     }
@@ -162,16 +134,14 @@ function BookingComponent() {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong while loading rooms."
+          : "Something went wrong while loading rooms.",
       );
     } finally {
       setLoadingRooms(false);
     }
   }
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (submitting) return;
@@ -217,13 +187,13 @@ function BookingComponent() {
         throw new Error(
           response.status === 409
             ? "This room is no longer available."
-            : "Unable to complete your booking. Please try again."
+            : "Unable to complete your booking. Please try again.",
         );
       }
 
       setSuccess(
         `Room ${selectedRoom.room_number} booked successfully. ` +
-        `Booking reference: #${data.booking_id}`
+          `Booking reference: #${data.booking_id}`,
       );
 
       setSelectedRoomId(0);
@@ -240,7 +210,7 @@ function BookingComponent() {
       setError(
         err instanceof Error
           ? err.message
-          : "Booking failed. Please try again."
+          : "Booking failed. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -257,7 +227,7 @@ function BookingComponent() {
 
       <header className="booking-heading">
         <h1>Book a room</h1>
-         {/*<p>
+        {/*<p>
           Reserve the right campus space in a few simple steps.
         </p>*/}
       </header>
@@ -268,21 +238,15 @@ function BookingComponent() {
             <div
               key={label}
               className={`booking-step ${
-                currentStep === index + 1
-                  ? "step-active"
-                  : ""
-              } ${
-                currentStep > index + 1
-                  ? "step-complete"
-                  : ""
-              }`}
+                currentStep === index + 1 ? "step-active" : ""
+              } ${currentStep > index + 1 ? "step-complete" : ""}`}
             >
               <span className="step-number">
                 {currentStep > index + 1 ? "✓" : index + 1}
               </span>
               <span>{label}</span>
             </div>
-          )
+          ),
         )}
       </div>
 
@@ -293,10 +257,7 @@ function BookingComponent() {
       )}
 
       {success && (
-        <div
-          className="booking-alert booking-success"
-          role="status"
-        >
+        <div className="booking-alert booking-success" role="status">
           <strong>Booking confirmed!</strong>
           <p>{success}</p>
           <Link to="/homepage">Return to homepage →</Link>
@@ -306,7 +267,6 @@ function BookingComponent() {
       <form onSubmit={handleSubmit}>
         <div className="booking-layout">
           <div className="booking-form-column">
-
             {/* STEP 1 */}
             <section className="booking-panel">
               <h2>1. Choose date and time</h2>
@@ -319,51 +279,39 @@ function BookingComponent() {
                 disabled={submitting || loadingRooms}
               >
                 <div className="booking-field">
-                  <label htmlFor="booking-date">
-                    Booking date
-                  </label>
+                  <label htmlFor="booking-date">Booking date</label>
                   <input
                     id="booking-date"
                     type="date"
                     min={localToday}
                     value={formData.date}
-                    onChange={(e) =>
-                      updateField("date", e.target.value)
-                    }
+                    onChange={(e) => updateField("date", e.target.value)}
                     required
                   />
                 </div>
 
                 <div className="booking-field">
-                  <label htmlFor="start-time">
-                    Start time
-                  </label>
+                  <label htmlFor="start-time">Start time</label>
                   <input
                     id="start-time"
                     type="time"
                     min="08:00"
                     max="16:00"
                     value={formData.startTime}
-                    onChange={(e) =>
-                      updateField("startTime", e.target.value)
-                    }
+                    onChange={(e) => updateField("startTime", e.target.value)}
                     required
                   />
                 </div>
 
                 <div className="booking-field">
-                  <label htmlFor="end-time">
-                    End time
-                  </label>
+                  <label htmlFor="end-time">End time</label>
                   <input
                     id="end-time"
                     type="time"
                     min="09:00"
                     max="17:00"
                     value={formData.endTime}
-                    onChange={(e) =>
-                      updateField("endTime", e.target.value)
-                    }
+                    onChange={(e) => updateField("endTime", e.target.value)}
                     required
                   />
                 </div>
@@ -394,9 +342,7 @@ function BookingComponent() {
                 <div className="booking-empty">
                   <span className="empty-icon">▦</span>
                   <h3>No rooms displayed yet</h3>
-                  <p>
-                    Choose a date and time, then click Find rooms.
-                  </p>
+                  <p>Choose a date and time, then click Find rooms.</p>
                 </div>
               ) : (
                 <>
@@ -407,18 +353,14 @@ function BookingComponent() {
                       placeholder="Search room number..."
                       value={search}
                       disabled={submitting}
-                      onChange={(e) =>
-                        setSearch(e.target.value)
-                      }
+                      onChange={(e) => setSearch(e.target.value)}
                     />
 
                     <select
                       aria-label="Minimum capacity"
                       value={minCapacity}
                       disabled={submitting}
-                      onChange={(e) =>
-                        setMinCapacity(Number(e.target.value))
-                      }
+                      onChange={(e) => setMinCapacity(Number(e.target.value))}
                     >
                       <option value={0}>All capacities</option>
                       <option value={10}>10+ people</option>
@@ -429,8 +371,8 @@ function BookingComponent() {
                   </div>
 
                   <p className="booking-hint">
-                    {filteredRooms.length} rooms found.
-                    Time-slot availability is not yet verified.
+                    {filteredRooms.length} rooms found. Time-slot availability
+                    is not yet verified.
                   </p>
 
                   <div className="booking-room-list">
@@ -438,29 +380,21 @@ function BookingComponent() {
                       <label
                         key={room.room_id}
                         className={`booking-room ${
-                          selectedRoomId === room.room_id
-                            ? "room-selected"
-                            : ""
+                          selectedRoomId === room.room_id ? "room-selected" : ""
                         }`}
                       >
                         <input
                           type="radio"
                           name="selectedRoom"
                           value={room.room_id}
-                          checked={
-                            selectedRoomId === room.room_id
-                          }
+                          checked={selectedRoomId === room.room_id}
                           disabled={submitting}
-                          onChange={() =>
-                            setSelectedRoomId(room.room_id)
-                          }
+                          onChange={() => setSelectedRoomId(room.room_id)}
                         />
 
                         <div className="booking-room-info">
                           <strong>{room.room_number}</strong>
-                          <span>
-                            {room.room_type || "Campus room"}
-                          </span>
+                          <span>{room.room_type || "Campus room"}</span>
                         </div>
 
                         <span className="capacity-label">
@@ -489,14 +423,10 @@ function BookingComponent() {
 
             <div className="summary-room">
               <span>Selected room</span>
-              <strong>
-                {selectedRoom?.room_number || "No room selected"}
-              </strong>
+              <strong>{selectedRoom?.room_number || "No room selected"}</strong>
 
               {selectedRoom && (
-                <small>
-                  Capacity: {selectedRoom.capacity} people
-                </small>
+                <small>Capacity: {selectedRoom.capacity} people</small>
               )}
             </div>
 
@@ -538,9 +468,7 @@ function BookingComponent() {
                 loadingRooms
               }
             >
-              {submitting
-                ? "Confirming booking..."
-                : "Confirm booking"}
+              {submitting ? "Confirming booking..." : "Confirm booking"}
             </button>
 
             {/*<p className="summary-note">

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { type Room } from "../types/RoomType";
@@ -65,7 +64,7 @@ function MainSection() {
 
       <section id="campus-rooms" className="rooms-section">
         <h2>Explore campus rooms</h2>
-         {/*<p>Find a room that fits your needs.</p>*/}
+        {/*<p>Find a room that fits your needs.</p>*/}
 
         <div className="room-filters">
           <input
@@ -79,9 +78,7 @@ function MainSection() {
           <select
             aria-label="Minimum room capacity"
             value={minCapacity}
-            onChange={(e) =>
-              setMinCapacity(Number(e.target.value))
-            }
+            onChange={(e) => setMinCapacity(Number(e.target.value))}
           >
             <option value={0}>All capacities</option>
             <option value={10}>10+ people</option>
@@ -98,24 +95,17 @@ function MainSection() {
           <p role="alert">{error}</p>
         ) : (
           <>
-            <p className="results-count">
-              {filteredRooms.length} rooms found
-            </p>
+            <p className="results-count">{filteredRooms.length} rooms found</p>
 
             <div className="room-grid">
               {filteredRooms.map((room) => (
-                <article
-                  className="room-card"
-                  key={room.room_id}
-                >
+                <article className="room-card" key={room.room_id}>
                   <div className="room-card-header">
                     <div className="room-icon">▦</div>
 
                     <div>
                       <h3>{room.room_number}</h3>
-                      <span>
-                        {room.room_type || "Campus room"}
-                      </span>
+                      <span>{room.room_type || "Campus room"}</span>
                     </div>
                   </div>
 
@@ -130,9 +120,7 @@ function MainSection() {
               ))}
             </div>
 
-            {filteredRooms.length === 0 && (
-              <p>No rooms match your search.</p>
-            )}
+            {filteredRooms.length === 0 && <p>No rooms match your search.</p>}
           </>
         )}
       </section>

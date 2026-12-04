@@ -12,12 +12,11 @@ function HomePage() {
       <MainSection />
 
       <footer className="campus-footer">
-        © {currentYear} CampusRoom |
-        Campus Room Reservation System developed for our university software engineering project.
+        © {currentYear} CampusRoom | Campus Room Reservation System developed
+        for our university software engineering project.
       </footer>
     </div>
   );
 }
 
 export default HomePage;
-

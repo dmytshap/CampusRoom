@@ -53,7 +53,6 @@
   font-size: 0.9rem;
 }
 
-
 /*redesign additions*/
 
 .campus-content {
@@ -74,11 +73,7 @@
 .campus-hero {
   padding: 48px;
   border-radius: 20px;
-  background: linear-gradient(
-    120deg,
-    #142b51,
-    #254d84
-  );
+  background: linear-gradient(120deg, #142b51, #254d84);
   color: white;
 }
 
@@ -129,7 +124,7 @@
 .primary-btn {
   background: #2563eb;
   border: 1px solid #2563eb;
-  color: white;    
+  color: white;
 }
 
 .primary-btn:hover {
@@ -142,7 +137,7 @@
   color: white;
 }
 
-.secondary-btn:hover     {
+.secondary-btn:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -195,9 +190,7 @@
 
 .room-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill, minmax(240px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 18px;
 }
 
@@ -206,7 +199,9 @@
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 20px;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 .room-card:hover {
